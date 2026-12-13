@@ -1,50 +1,19 @@
-name: Python Tests
-
+name: MovieML CI
 on:
   push:
-    branches:
-      - production
+    branches: [production, "release/**"]
   pull_request:
-    branches:
-      - production
-
+    branches: [production]
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Check the repository code
-      uses: actions/checkout@v4
-
-    - name: Set up Python 3.9 environment
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
-
-    - name: Cache pip dependencies
-      uses: actions/cache@v4
-      with:
-        path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-        restore-keys: |
-          ${{ runner.os }}-pip-
-
-    - name: Install dependencies
-      run: |
-        python -m venv venv
-        source venv/bin/activate
-        pip install -r requirements.txt
-
-    - name: Set PYTHONPATH
-      run: |
-        echo "PYTHONPATH=$(pwd)" >> $GITHUB_ENV
-
-    - name: Run the unit tests
-      run: |
-        source venv/bin/activate
-        pytest tests/unit
-
-    - name: Run the integration tests
-      run: |
-        source venv/bin/activate
-        pytest tests/integration
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q app
+      - run: pytest --cov=app --cov-report=term-missing
+      - run: docker build -t movieml:test .
