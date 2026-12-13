@@ -30,6 +30,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - run: bash -n scripts/deploy-ec2.sh
       - run: python -m compileall -q app
       - run: pytest --cov=app --cov-report=term-missing
       - run: docker build -t movieml:test .

@@ -1,0 +1,11 @@
+[Unit]
+Description=Check MovieML production deployment every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+AccuracySec=15s
+Unit=movieml-deploy.service
+
+[Install]
+WantedBy=timers.target

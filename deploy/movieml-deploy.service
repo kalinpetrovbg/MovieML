@@ -1,0 +1,11 @@
+[Unit]
+Description=Deploy MovieML after successful GitHub CI
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ec2-user
+WorkingDirectory=/home/ec2-user/MovieML
+ExecStart=/home/ec2-user/.local/bin/movieml-deploy
+TimeoutStartSec=180

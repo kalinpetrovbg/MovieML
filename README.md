@@ -9,7 +9,7 @@
 *A machine learning-powered movie recommendation platform featuring hybrid recommendation algorithms, semantic search, adaptive personalization and explainable recommendations.*
 
 [![Version](https://img.shields.io/badge/version-1.0.0--rc.1-8fd7d0?style=flat-square)](docs/ROADMAP.md)
-[![CI](https://github.com/kalinpetrovbg/MovieML/actions/workflows/ci.yml/badge.svg?branch=release%2Fv1.0.0)](https://github.com/kalinpetrovbg/MovieML/actions/workflows/ci.yml)
+[![CI](https://github.com/kalinpetrovbg/MovieML/actions/workflows/ci.yml/badge.svg?branch=production)](https://github.com/kalinpetrovbg/MovieML/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
@@ -138,7 +138,7 @@ Python 3.11+ (CI targets 3.12).
 ```bash
 git clone https://github.com/kalinpetrovbg/MovieML.git
 cd MovieML
-git switch release/v1.0.0
+git switch production
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -195,6 +195,12 @@ curl 'http://localhost:8000/api/v1/recommend?q=space&method=hybrid&limit=5'
 ```
 
 Interactive OpenAPI documentation: [Swagger UI](http://localhost:8000/docs) · [ReDoc](http://localhost:8000/redoc).
+
+## Live demo and deployment
+
+**[Open MovieML](https://movieml.kalin-petrov.com)** · [Automatic deployment guide](docs/DEPLOYMENT.md)
+
+CI-gated pull-based deployment uses a systemd timer on EC2. Activation requires one-time server setup.
 
 ## Engineering
 
