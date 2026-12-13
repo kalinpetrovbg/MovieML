@@ -34,7 +34,8 @@ def create_app(store=None):
             engine = Engine(catalog, transformer_path=transformer)
         db.index(engine.ids, engine.embeddings)
         app.state.store, app.state.engine = db, engine
-        app.state.evaluation = artifact.with_name("evaluation.json")
+        app.state.evaluation = artifact.with_name("evaluation.json") if artifact.is_file() else None
+        app.state.fingerprint = expected
         yield
         db.engine.dispose()
 
@@ -114,9 +115,12 @@ def create_app(store=None):
     @app.get("/api/v1/lab")
     def lab(request: Request):
         p = request.app.state.evaluation
-        if not p.is_file():
+        if p is None or not p.is_file():
             return {"status": "unavailable", "reason": "Run offline training with paired MovieLens ratings and links"}
-        return json.loads(p.read_text())
+        report = json.loads(p.read_text())
+        if report.get("fingerprint") != request.app.state.fingerprint:
+            return {"status": "unavailable", "reason": "Evaluation report is stale; retrain the model"}
+        return report
 
     return app
 

@@ -149,7 +149,9 @@ class Engine:
                 signals["collaborative"] = np.clip((3 + self.item_factors @ latent) / 5, 0, 1)
         weights = {k: WEIGHTS[k] for k in signals}
         if method != "hybrid":
-            weights = {method: 1.} if method in signals else {"popularity": 1.}
+            if method not in signals:
+                return []
+            weights = {method: 1.}
         denom = sum(weights.values())
         weights = {k: v / denom for k, v in weights.items()}
         scores = sum(signals[k] * v for k, v in weights.items())

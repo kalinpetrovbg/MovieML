@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import pandas as pd
 from sqlalchemy import (create_engine, MetaData, Table, Column, Integer, String,
-                        Float, JSON, Text, select, delete, text)
+                        Float, JSON, Text, select, delete, text, BigInteger)
 from pgvector.sqlalchemy import Vector
 
 DIM = 384
@@ -14,11 +14,11 @@ movies = Table("movies", metadata, Column("id", Integer, primary_key=True),
                Column("title", Text, nullable=False), Column("payload", JSON, nullable=False))
 ratings = Table("ratings", metadata, Column("user_id", Integer, primary_key=True),
                 Column("movie_id", Integer, primary_key=True), Column("rating", Float),
-                Column("timestamp", Integer))
+                Column("timestamp", BigInteger))
 feedback = Table("feedback", metadata, Column("session_id", String(36), primary_key=True),
                  Column("movie_id", Integer, primary_key=True), Column("value", Float))
 vectors = Table("movie_vectors", metadata, Column("movie_id", Integer, primary_key=True),
-                Column("embedding", JSON().with_variant(Vector(DIM), "postgresql")))
+                Column("embedding", Vector(DIM).with_variant(JSON(), "sqlite")))
 
 def names(value):
     try:

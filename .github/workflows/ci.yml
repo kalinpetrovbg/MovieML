@@ -7,6 +7,22 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://test:test@localhost:5432/test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,3 +33,15 @@ jobs:
       - run: python -m compileall -q app
       - run: pytest --cov=app --cov-report=term-missing
       - run: docker build -t movieml:test .
+      - name: Smoke test container with bundled catalog
+        run: |
+          docker run -d --name movieml-smoke -p 8000:8000 movieml:test
+          trap 'docker logs movieml-smoke; docker rm -f movieml-smoke' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:8000/health; then
+              curl -fsS 'http://localhost:8000/api/v1/recommend?q=space&limit=3'
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1

@@ -36,7 +36,8 @@ def main():
     args.artifact.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump({"fingerprint": fingerprint(catalog, history, transformer or ""), "engine": engine}, args.artifact)
     store.index(engine.ids, engine.embeddings)
-    report = evaluate(catalog, history)
+    report = evaluate(catalog, history, transformer_path=transformer)
+    report["fingerprint"] = fingerprint(catalog, history, transformer or "")
     args.artifact.with_name("evaluation.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 

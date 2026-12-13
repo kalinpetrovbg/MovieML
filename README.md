@@ -58,7 +58,7 @@ The database stores catalog records, ratings, anonymous feedback and vectors. St
 - Weighted popularity, TF-IDF content similarity, local semantic embeddings, sparse matrix factorization and weighted hybrid ranking.
 - Movie DNA: like/dislike feedback updates an anonymous session profile, excluding rated movies.
 - Explainable ranking: actual weighted contributions, not fabricated confidence percentages.
-- ML Lab: precision, recall, NDCG, catalog coverage, P95 latency and training time, displayed only when measured.
+- ML Lab: precision, recall, NDCG, catalog coverage, diversity, collaborative RMSE, P95 latency and training time, displayed only when measured.
 - Responsive browser demo and versioned REST API.
 - Optional catalog poster paths; typographic fallback when posters are unavailable.
 
