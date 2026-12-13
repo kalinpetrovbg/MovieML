@@ -1,8 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MovieML — Machine Learning Recommendation Engine</title><link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
-<body><header><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="42" height="42"><strong>MovieML</strong></a><nav><button data-tab="discover" class="selected">Discover</button><button data-tab="profile">Movie DNA</button><button data-tab="lab">ML Lab</button><a href="/docs">API</a></nav></header>
-<main><section id="discover"><div class="hero"><p class="eyebrow">MACHINE LEARNING RECOMMENDATION ENGINE</p><h1>Find your next<br><em>favorite movie.</em></h1><p>Discover films through semantic search and a recommendation engine that learns your taste. No external AI APIs.</p><form id="search"><label for="query">What are you in the mood for?</label><div class="search"><input id="query" maxlength="500" placeholder="A thought-provoking space adventure"><button type="submit">Discover</button></div><div class="filters"><label>Genre<select id="genre"><option value="">All genres</option></select></label><label>Max duration<select id="runtime"><option value="">Any length</option><option>90</option><option>120</option><option>150</option></select></label><label>Method<select id="method"><option value="hybrid">Hybrid</option><option value="semantic">Semantic</option><option value="content">Content</option><option value="collaborative">Collaborative</option><option value="popularity">Popularity</option></select></label></div></form><div class="examples"><button data-example="Mind-bending science fiction">Mind-bending sci-fi</button><button data-example="Heartwarming family adventure">Family adventure</button><button data-example="Mystery detective thriller">Mystery thriller</button></div></div><div class="section-head"><h2 id="heading">Recommended for you</h2><span id="catalog"></span></div><p id="status" role="status"></p><div id="results" class="grid"></div></section>
-<section id="profile" hidden><h1>Your Movie DNA</h1><p>Like or dislike movies to build a preference profile. Your anonymous session is stored in this browser.</p><div id="profile-body"></div></section>
-<section id="lab" hidden><h1>ML Lab</h1><p>Real offline measurements, not generated scores. Each algorithm uses the same chronological holdout.</p><div id="lab-body"></div></section></main>
-<footer>MovieML · Local machine learning · <a href="https://github.com/kalinpetrovbg/MovieML">Source on GitHub</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>MovieML — Machine Learning Recommendation Engine</title>
+  <link rel="icon" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/static/style.css?v=2">
+  <script defer src="/static/app.js?v=2"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34"><strong>MovieML</strong></a>
+      <nav aria-label="Main navigation">
+        <button type="button" data-tab="discover" class="selected" aria-current="page">Discover</button>
+        <button type="button" data-tab="profile">Movie DNA</button>
+        <button type="button" data-tab="lab">ML Lab</button>
+        <a href="/docs">API</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="discover">
+      <div class="page-intro">
+        <h1>Discover movies</h1>
+        <p>Find films by theme, mood or similarity. Recommendations adapt to your taste.</p>
+      </div>
+      <form id="search" class="search-panel">
+        <label class="sr-only" for="query">Search movies by theme or mood</label>
+        <div class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="query" maxlength="500" placeholder="What are you in the mood for?" autocomplete="off">
+          <button type="submit" class="primary">Search</button>
+        </div>
+        <div class="filters">
+          <label>Genre<select id="genre"><option value="">All genres</option></select></label>
+          <label>Duration<select id="runtime"><option value="">Any length</option><option value="90">Under 90 min</option><option value="120">Under 120 min</option><option value="150">Under 150 min</option></select></label>
+          <label>From year<input type="number" id="year" min="1870" max="2100" placeholder="Any year"></label>
+          <label>Algorithm<select id="method"><option value="hybrid">Hybrid</option><option value="semantic">Semantic</option><option value="content">Content-based</option><option value="collaborative">Collaborative</option><option value="popularity">Popularity</option></select></label>
+        </div>
+        <div class="examples"><span>Try</span><button type="button" data-example="Mind-bending science fiction">Science fiction</button><button type="button" data-example="Heartwarming family adventure">Family adventure</button><button type="button" data-example="Mystery detective thriller">Mystery thriller</button></div>
+      </form>
+      <div class="section-head"><div><h2 id="heading">Recommended for you</h2><p id="status" role="status" aria-live="polite"></p></div><span id="catalog"></span></div>
+      <div id="results" class="grid"></div>
+    </section>
+    <section id="profile" hidden>
+      <div class="page-intro"><h1>Movie DNA</h1><p>Your taste profile, learned from the movies you like and dislike.</p></div>
+      <div id="profile-body" class="panel"></div>
+      <p class="footnote">Your preferences are linked to an anonymous session in this browser.</p>
+    </section>
+    <section id="lab" hidden>
+      <div class="page-intro"><h1>ML Lab</h1><p>Compare recommendation algorithms using measured offline evaluation.</p></div>
+      <div id="lab-body" class="panel"></div>
+    </section>
+  </main>
+  <footer class="shell"><span>MovieML · Machine Learning Recommendation Engine</span><a href="https://github.com/kalinpetrovbg/MovieML">GitHub ↗</a></footer>
+</body>
+</html>
