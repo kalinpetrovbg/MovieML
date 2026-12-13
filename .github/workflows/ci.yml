@@ -1,50 +1,47 @@
-name: Python Tests
-
+name: MovieML CI
 on:
   push:
-    branches:
-      - production
+    branches: [production, "release/**"]
   pull_request:
-    branches:
-      - production
-
+    branches: [production]
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://test:test@localhost:5432/test
     steps:
-    - name: Check the repository code
-      uses: actions/checkout@v4
-
-    - name: Set up Python 3.9 environment
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.12'
-
-    - name: Cache pip dependencies
-      uses: actions/cache@v4
-      with:
-        path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
-        restore-keys: |
-          ${{ runner.os }}-pip-
-
-    - name: Install dependencies
-      run: |
-        python -m venv venv
-        source venv/bin/activate
-        pip install -r requirements.txt
-
-    - name: Set PYTHONPATH
-      run: |
-        echo "PYTHONPATH=$(pwd)" >> $GITHUB_ENV
-
-    - name: Run the unit tests
-      run: |
-        source venv/bin/activate
-        pytest tests/unit
-
-    - name: Run the integration tests
-      run: |
-        source venv/bin/activate
-        pytest tests/integration
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q app
+      - run: pytest --cov=app --cov-report=term-missing
+      - run: docker build -t movieml:test .
+      - name: Smoke test container with bundled catalog
+        run: |
+          docker run -d --name movieml-smoke -p 8000:8000 movieml:test
+          trap 'docker logs movieml-smoke; docker rm -f movieml-smoke' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost:8000/health; then
+              curl -fsS 'http://localhost:8000/api/v1/recommend?q=space&limit=3'
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
